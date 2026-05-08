@@ -1,0 +1,66 @@
+CAL FIRE ANNUAL REPORT 2023
+California Department of Forestry and Fire Protection
+
+DIRECTOR'S MESSAGE
+
+The 2023 fire season presented significant challenges across California's diverse landscapes. CAL FIRE personnel responded to over 7,200 wildland fires, protecting communities, natural resources, and critical infrastructure throughout the state. This report summarizes our operational achievements, resource investments, and strategic initiatives undertaken during the calendar year.
+
+FIRE SEASON OVERVIEW
+
+2023 Statistics:
+- Total fires: 7,247
+- Total acres burned: 58,320
+- Structures threatened: 12,450
+- Structures destroyed: 847
+- Civilian fatalities: 3
+- Firefighter injuries: 142
+
+The 2023 season was characterized by an early start due to below-average precipitation in Northern California and persistent drought conditions in the Sierra Nevada foothills. The Dixie Complex in Shasta and Plumas counties became the largest fire of the season, burning 42,000 acres before full containment was achieved in late September.
+
+OPERATIONAL HIGHLIGHTS
+
+Air Operations
+CAL FIRE's air fleet flew 18,432 hours during the 2023 season, delivering 4.2 million gallons of retardant and water. The fleet includes 23 air tankers, 12 helicopters, and 6 air attack platforms. The Department commissioned 3 new S-2T Turbo Trackers and retired 2 aging OV-10 Bronco aircraft. The new aircraft provide 40% greater retardant capacity and improved avionics for night operations.
+
+Ground Forces
+CAL FIRE deployed 5,847 firefighters across 1,400 fire engines, 200 bulldozers, and 170 hand crews during peak season. The Department activated 8 Type 1 Incident Management Teams for major fires. Mutual aid from other states provided an additional 2,300 personnel during the August surge period.
+
+PREVENTION PROGRAMS
+
+Vegetation Management
+The Department treated 127,000 acres through prescribed fire and 89,000 acres through mechanical treatment in 2023. This represents a 23% increase over 2022 and reflects the accelerated pace required under the Governor's Executive Order to treat 1 million acres annually by 2025.
+
+Community Programs
+The Board of Forestry and Fire Protection approved 47 Community Wildfire Protection Plans (CWPPs) in 2023. The Department's Fire Safe Council grant program distributed $28 million to 312 local organizations for defensible space education, home hardening, and evacuation planning.
+
+TECHNOLOGY AND INNOVATION
+
+Fire Detection Network
+CAL FIRE expanded its ALERTCalifornia camera network to 1,050 cameras statewide, providing real-time visual monitoring of high-risk areas. The AI-powered smoke detection algorithm achieved 94% accuracy in identifying new ignitions within 5 minutes of smoke becoming visible. Integration with the National Interagency Fire Center (NIFC) Situation Report system improved resource coordination.
+
+Predictive Analytics
+The Department deployed a new fire behavior prediction system incorporating machine learning models trained on 30 years of historical fire data. The system provides 72-hour fire spread forecasts with 85% accuracy for fires exceeding 100 acres. Probabilistic risk maps are now generated daily for all 58 counties.
+
+BUDGET AND RESOURCES
+
+The 2023-24 budget for CAL FIRE totaled $3.7 billion, including:
+- Personnel services: $2.1 billion
+- Operating expenses: $890 million
+- Capital outlay (equipment): $420 million
+- Prevention and pre-fire programs: $290 million
+
+The Legislature approved an additional $200 million supplemental appropriation in August to address the extended fire season and mutual aid costs.
+
+LOOKING AHEAD: 2024 PRIORITIES
+
+1. Complete installation of 200 additional weather stations in underserved rural areas
+2. Expand prescribed burn program to 200,000 acres
+3. Hire 1,200 additional permanent firefighters to reduce reliance on seasonal staff
+4. Deploy next-generation fire behavior modeling system statewide
+5. Implement new evacuation decision support tool in partnership with county sheriffs
+
+ACKNOWLEDGMENTS
+
+CAL FIRE acknowledges the partnership of the USDA Forest Service, Bureau of Land Management, National Park Service, tribal governments, county fire departments, and the thousands of volunteers who contributed to fire protection efforts in 2023. The dedication of our firefighters and support staff remains the foundation of California's fire protection system.
+
+For more information, contact CAL FIRE Public Affairs at (916) 653-5123 or visit www.fire.ca.gov.
