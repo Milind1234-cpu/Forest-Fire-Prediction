@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { AlertTriangle, AlertCircle, Info, Shield, Truck, Wind } from 'lucide-react'
 import GlassCard from '../components/GlassCard'
@@ -24,7 +24,7 @@ const MOCK_DRONE = {
     { frame_id: 1522, timestamp: new Date(Date.now() - 20000).toISOString(), smoke_detected: true, confidence: 0.88, coordinates: { lat: 36.505, lon: -119.490 } },
     { frame_id: 1523, timestamp: new Date(Date.now() - 10000).toISOString(), smoke_detected: false, confidence: 0.72, coordinates: { lat: 36.508, lon: -119.493 } },
   ],
-  current_frame: 'http://localhost:8000/api/images/smoke_sample_1.jpg',
+  current_frame: '/api/images/smoke_sample_1.jpg',
   total_detections: 15,
 }
 
@@ -54,7 +54,7 @@ const AgenticMonitor = () => {
   const droneIntervalRef = useRef(null)
   const strategyIntervalRef = useRef(null)
 
-  const fetchAlert = async () => {
+  const fetchAlert = useCallback(async () => {
     try {
       const data = await getAlertAgentStatus()
       setAlertData(data)
@@ -67,21 +67,21 @@ const AgenticMonitor = () => {
         })
       }
     } catch { /* use mock */ }
-  }
+  }, [])
 
-  const fetchDrone = async () => {
+  const fetchDrone = useCallback(async () => {
     try {
       const data = await getDroneDetections()
       setDroneData(data)
     } catch { /* use mock */ }
-  }
+  }, [])
 
-  const fetchStrategy = async () => {
+  const fetchStrategy = useCallback(async () => {
     try {
       const data = await getStrategyRecommendations()
       setStrategyData(data)
     } catch { /* use mock */ }
-  }
+  }, [])
 
   useEffect(() => {
     fetchAlert(); fetchDrone(); fetchStrategy()
@@ -93,7 +93,7 @@ const AgenticMonitor = () => {
       clearInterval(droneIntervalRef.current)
       clearInterval(strategyIntervalRef.current)
     }
-  }, [])
+  }, [fetchAlert, fetchDrone, fetchStrategy])
 
   const conds = alertData?.current_conditions ?? {}
   const resources = strategyData?.resource_allocation ?? {}

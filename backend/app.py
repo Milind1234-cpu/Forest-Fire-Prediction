@@ -3,6 +3,7 @@
 import logging
 import logging.handlers
 import os
+from contextlib import asynccontextmanager
 from datetime import datetime
 
 from fastapi import FastAPI, Request
@@ -21,8 +22,11 @@ os.makedirs(settings.logs_dir, exist_ok=True)
 _log_formatter = logging.Formatter(
     "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
 )
+# Use delay=True so the file is only opened when the first log record is
+# emitted, avoiding the WinError 32 file-lock conflict on Windows when
+# multiple processes start simultaneously.
 _file_handler = logging.handlers.TimedRotatingFileHandler(
-    settings.log_file, when="midnight", backupCount=7, encoding="utf-8"
+    settings.log_file, when="midnight", backupCount=7, encoding="utf-8", delay=True
 )
 _file_handler.setFormatter(_log_formatter)
 
@@ -33,9 +37,21 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
+# Lifespan (replaces deprecated @app.on_event)
+# ---------------------------------------------------------------------------
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    logger.info("Starting Forest Fire Analytics Dashboard backend…")
+    init_database()
+    model_manager.load_all_models()
+    logger.info("Startup complete.")
+    yield
+    logger.info("Shutting down Forest Fire Analytics Dashboard backend.")
+
+# ---------------------------------------------------------------------------
 # App
 # ---------------------------------------------------------------------------
-app = FastAPI(title="Forest Fire Analytics Dashboard")
+app = FastAPI(title="Forest Fire Analytics Dashboard", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -56,6 +72,7 @@ from routes.detection import router as detection_router
 from routes.generation import router as generation_router
 from routes.analysis import router as analysis_router
 from routes.agents import router as agents_router
+from routes.chat import router as chat_router
 
 app.include_router(classification_router)
 app.include_router(clustering_router)
@@ -65,16 +82,7 @@ app.include_router(detection_router)
 app.include_router(generation_router)
 app.include_router(analysis_router)
 app.include_router(agents_router)
-
-# ---------------------------------------------------------------------------
-# Startup
-# ---------------------------------------------------------------------------
-@app.on_event("startup")
-async def startup_event():
-    logger.info("Starting Forest Fire Analytics Dashboard backend…")
-    init_database()
-    model_manager.load_all_models()
-    logger.info("Startup complete.")
+app.include_router(chat_router)
 
 
 # ---------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const apiClient = axios.create({
-  baseURL: 'http://localhost:8000',
+  baseURL: '',
   timeout: 30000,
 })
 
@@ -31,7 +31,7 @@ export const detectFire = (imageFile) => {
   }).then(r => r.data)
 }
 
-export const generateScenario = () => apiClient.post('/api/generate-scenario').then(r => r.data)
+export const generateScenario = (payload = {}) => apiClient.post('/api/generate-scenario', payload).then(r => r.data)
 
 export const analyzePolicy = (documentFile) => {
   const formData = new FormData()
@@ -46,3 +46,6 @@ export const getAlertAgentStatus = () => apiClient.get('/api/agents/alert/status
 export const getDroneDetections = () => apiClient.get('/api/agents/drone/detections').then(r => r.data)
 
 export const getStrategyRecommendations = () => apiClient.get('/api/agents/strategy/recommendations').then(r => r.data)
+
+export const sendChatMessage = (message, history = []) =>
+  apiClient.post('/api/chat', { message, history }).then(r => r.data)

@@ -165,8 +165,6 @@ def analyze(file_bytes: bytes, filename: str) -> dict:
         return _rule_based_analysis(text, filename, start)
 
     try:
-        text = _extract_text(file_bytes, filename)
-
         # Summarize
         if summarizer is not None:
             # Truncate to ~1024 tokens (approx 4 chars/token)

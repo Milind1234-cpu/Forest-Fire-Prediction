@@ -83,6 +83,16 @@ const ImageDetection = () => {
   const [imgDims, setImgDims] = useState({ w: 400, h: 300 })
   const imgRef = useRef(null)
 
+  // Update dimensions when the uploaded image actually loads
+  const handleImgLoad = () => {
+    if (imgRef.current) {
+      setImgDims({
+        w: imgRef.current.naturalWidth || imgRef.current.offsetWidth,
+        h: imgRef.current.naturalHeight || imgRef.current.offsetHeight,
+      })
+    }
+  }
+
   const handleUpload = async (file) => {
     setLoading(true)
     setError('')
@@ -168,6 +178,26 @@ const ImageDetection = () => {
                   ))}
                 </div>
               )}
+
+              {/* Processed image with bounding box overlay */}
+              {result.processed_image_url && (
+                <div className="relative inline-block w-full">
+                  <img
+                    ref={imgRef}
+                    src={result.processed_image_url}
+                    alt="Processed"
+                    className="w-full rounded-xl object-contain"
+                    onLoad={handleImgLoad}
+                  />
+                  <BBoxOverlay
+                    detections={result.detections}
+                    imgWidth={imgDims.w}
+                    imgHeight={imgDims.h}
+                    displayWidth={displayW}
+                    displayHeight={displayH}
+                  />
+                </div>
+              )}
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center h-40 text-smoke-gray text-sm gap-2">
@@ -184,7 +214,7 @@ const ImageDetection = () => {
         <div className="relative overflow-hidden rounded-xl bg-black/30" style={{ height: 240 }}>
           {/* "Before" image */}
           <img
-            src="http://localhost:8000/api/images/no_fire_sample.jpg"
+            src="/api/images/no_fire_sample.jpg"
             alt="Before"
             className="absolute inset-0 w-full h-full object-cover"
             onError={e => { e.target.style.display = 'none' }}
@@ -195,7 +225,7 @@ const ImageDetection = () => {
             style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
           >
             <img
-              src="http://localhost:8000/api/images/fire_sample_1.jpg"
+              src="/api/images/fire_sample_1.jpg"
               alt="After"
               className="w-full h-full object-cover"
               onError={e => { e.target.style.display = 'none' }}

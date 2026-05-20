@@ -11,6 +11,7 @@ import {
   Activity,
   Menu,
   X,
+  Bot,
 } from 'lucide-react'
 
 const navItems = [
@@ -22,6 +23,7 @@ const navItems = [
   { label: 'GAN', path: '/gan', icon: Zap },
   { label: 'Policy AI', path: '/policy-ai', icon: FileText },
   { label: 'Agentic Monitor', path: '/agentic-monitor', icon: Activity },
+  { label: 'FireGuard AI', path: '/chatbot', icon: Bot },
 ]
 
 const Sidebar = () => {

@@ -30,6 +30,15 @@ _FEATURE_COLS = [
 ]
 
 
+def _compute_bui(dmc: float, dc: float) -> float:
+    """Compute Buildup Index (BUI) from DMC and DC using the Canadian FWI formula."""
+    if dmc <= 0.4 * dc:
+        bui = 0.8 * dmc * dc / (dmc + 0.4 * dc) if (dmc + 0.4 * dc) > 0 else 0.0
+    else:
+        bui = dmc - (1.0 - 0.8 * dc / (dmc + 0.4 * dc)) * (0.92 + (0.0114 * dmc) ** 1.7)
+    return max(0.0, round(bui, 2))
+
+
 def _fwi_to_risk(fwi: float) -> str:
     """Convert FWI value to risk label. Uses >= so exact boundaries are correct."""
     if fwi >= settings.fwi_extreme:
@@ -107,6 +116,13 @@ def classify(input_dict: dict) -> dict:
         features_raw = _build_feature_array(input_dict)
         fwi = float(input_dict.get("fwi", 0))
         fwi_rule = _fwi_to_risk(fwi)
+
+        # Compute BUI if not provided (uses Canadian FWI formula)
+        if not input_dict.get("bui"):
+            dmc = float(input_dict.get("dmc", 0.0))
+            dc  = float(input_dict.get("dc", 0.0))
+            input_dict = {**input_dict, "bui": _compute_bui(dmc, dc)}
+            features_raw = _build_feature_array(input_dict)
 
         predictions = {}
         raw_preds = []

@@ -100,7 +100,10 @@ const Clustering = () => {
     }
   }, [algorithm, nClusters])
 
-  // Auto-run on mount
+  // Auto-run on mount — intentionally omitting runClustering from deps to
+  // avoid re-running on every algorithm/nClusters change (handled by the
+  // explicit handleAlgoChange / handleKChange callbacks instead).
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { runClustering() }, [])
 
   const handleAlgoChange = (a) => {

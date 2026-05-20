@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 
 import Sidebar from './components/Sidebar'
 import TopBar from './components/TopBar'
+import ChatbotButton from './components/ChatbotButton'
 
 const Overview = lazy(() => import('./pages/Overview'))
 const Classification = lazy(() => import('./pages/Classification'))
@@ -13,6 +14,7 @@ const ImageDetection = lazy(() => import('./pages/ImageDetection'))
 const GAN = lazy(() => import('./pages/GAN'))
 const PolicyAI = lazy(() => import('./pages/PolicyAI'))
 const AgenticMonitor = lazy(() => import('./pages/AgenticMonitor'))
+const Chatbot = lazy(() => import('./pages/Chatbot'))
 
 const pageVariants = {
   initial: { opacity: 0, y: 12 },
@@ -90,10 +92,16 @@ const App = () => {
                 path="/agentic-monitor"
                 element={<AnimatedPage><AgenticMonitor /></AnimatedPage>}
               />
+              <Route
+                path="/chatbot"
+                element={<AnimatedPage><Chatbot /></AnimatedPage>}
+              />
             </Routes>
           </Suspense>
         </AnimatePresence>
       </div>
+
+      <ChatbotButton />
     </div>
   )
 }

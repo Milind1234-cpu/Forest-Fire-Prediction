@@ -98,10 +98,10 @@ def get_db_connection():
     max_attempts = 3
     backoff_delays = [0.5, 1.0, 2.0]
 
-    conn = None
     last_error = None
 
     for attempt in range(max_attempts):
+        conn = None
         try:
             conn = sqlite3.connect(DATABASE_PATH, timeout=10)
             conn.row_factory = sqlite3.Row
@@ -121,7 +121,6 @@ def get_db_connection():
                     conn.close()
                 except Exception:
                     pass
-                conn = None
             if attempt < max_attempts - 1:
                 delay = backoff_delays[attempt]
                 logger.warning(
@@ -132,6 +131,15 @@ def get_db_connection():
             else:
                 logger.error("Database operation failed after %d attempts: %s", max_attempts, e)
                 raise last_error
+        except Exception as e:
+            # Non-retryable error (e.g. PermissionError, disk full) — fail immediately
+            if conn:
+                try:
+                    conn.close()
+                except Exception:
+                    pass
+            logger.error("Database error (non-retryable): %s", e)
+            raise
 
 
 def init_database():
